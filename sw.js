@@ -1,4 +1,4 @@
-const CACHE = "my-box-in-love-v55";
+const CACHE = "my-box-in-love-v56";
 
 self.addEventListener("install", event => {
   self.skipWaiting();
