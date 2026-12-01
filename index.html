@@ -1086,12 +1086,12 @@ function drawCEOAlerts(){
 }
 function mblOnlineReceivedCents(o,totalCents){
  const explicit=Number(o.payment_received_cents);if(Number.isFinite(explicit)&&Object.prototype.hasOwnProperty.call(o,'payment_received_cents'))return Math.max(0,explicit);
- const marker=String(o.admin_notes||'').match(/\\[\\[MBL_RECEIVED:(\\d+)\\]\\]/);if(marker)return Number(marker[1]);
+ const marker=String(o.admin_notes||'').match(/\[\[MBL_RECEIVED:(\d+)\]\]/);if(marker)return Number(marker[1]);
  return o.payment_status==='Pago'?Math.max(0,Number(totalCents)||0):0;
 }
-function mblVisibleAdminNotes(value){return String(value||'').replace(/\\s*\\[\\[MBL_(?:RECEIVED|HISTORY):[^\\]]*\\]\\]/g,'').trim();}
+function mblVisibleAdminNotes(value){return String(value||'').replace(/\s*\[\[MBL_(?:RECEIVED|HISTORY):[^\]]*\]\]/g,'').trim();}
 function mblPaymentHistory(o){
- const marker=String(o.admin_notes||'').match(/\\[\\[MBL_HISTORY:([A-Za-z0-9+/=]+)\\]\\]/);if(!marker)return Array.isArray(o.payment_history)?o.payment_history:[];
+ const marker=String(o.admin_notes||'').match(/\[\[MBL_HISTORY:([A-Za-z0-9+/=]+)\]\]/);if(!marker)return Array.isArray(o.payment_history)?o.payment_history:[];
  try{return JSON.parse(decodeURIComponent(escape(atob(marker[1]))));}catch(e){return [];}
 }
 function drawCEOFinance(){
