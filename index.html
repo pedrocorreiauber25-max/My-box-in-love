@@ -1084,7 +1084,17 @@ function drawCEOAlerts(){
  }
  box.innerHTML=html;
 }
-function mblOnlineReceivedCents(o,totalCents){\n const explicit=Number(o.payment_received_cents);if(Number.isFinite(explicit)&&Object.prototype.hasOwnProperty.call(o,'payment_received_cents'))return Math.max(0,explicit);\n const marker=String(o.admin_notes||'').match(/\\[\\[MBL_RECEIVED:(\\d+)\\]\\]/);if(marker)return Number(marker[1]);\n return o.payment_status==='Pago'?Math.max(0,Number(totalCents)||0):0;\n}\nfunction mblVisibleAdminNotes(value){return String(value||'').replace(/\\s*\\[\\[MBL_(?:RECEIVED|HISTORY):[^\\]]*\\]\\]/g,'').trim();}\nfunction mblPaymentHistory(o){\n const marker=String(o.admin_notes||'').match(/\\[\\[MBL_HISTORY:([A-Za-z0-9+/=]+)\\]\\]/);if(!marker)return Array.isArray(o.payment_history)?o.payment_history:[];\n try{return JSON.parse(decodeURIComponent(escape(atob(marker[1]))));}catch(e){return [];}\n}\nfunction drawCEOFinance(){
+function mblOnlineReceivedCents(o,totalCents){
+ const explicit=Number(o.payment_received_cents);if(Number.isFinite(explicit)&&Object.prototype.hasOwnProperty.call(o,'payment_received_cents'))return Math.max(0,explicit);
+ const marker=String(o.admin_notes||'').match(/\\[\\[MBL_RECEIVED:(\\d+)\\]\\]/);if(marker)return Number(marker[1]);
+ return o.payment_status==='Pago'?Math.max(0,Number(totalCents)||0):0;
+}
+function mblVisibleAdminNotes(value){return String(value||'').replace(/\\s*\\[\\[MBL_(?:RECEIVED|HISTORY):[^\\]]*\\]\\]/g,'').trim();}
+function mblPaymentHistory(o){
+ const marker=String(o.admin_notes||'').match(/\\[\\[MBL_HISTORY:([A-Za-z0-9+/=]+)\\]\\]/);if(!marker)return Array.isArray(o.payment_history)?o.payment_history:[];
+ try{return JSON.parse(decodeURIComponent(escape(atob(marker[1]))));}catch(e){return [];}
+}
+function drawCEOFinance(){
  const period=$('ceoPeriod')?.value||'week';
  const now=new Date();
  const start=new Date(now);
@@ -1663,7 +1673,7 @@ async function mblAuthorizePayment(id){
  if(!confirm('Autorizar pagamento por '+method+'?'))return;
  try{await mblCall({action:'update',id,payment_method:method,payment_status:'A aguardar pagamento'});alert('Pagamento autorizado.');mblLoadOrders();}catch(e){alert(e.message);}
 }
-async async function mblConfirmPayment(id){
+async function mblConfirmPayment(id){
  const order=(window.mblOnlineOrders||[]).find(o=>String(o.id)===String(id));
  if(!order)return alert('Atualiza as encomendas e tenta novamente.');
  const total=Number(order.order_total_cents??0);
