@@ -1587,7 +1587,7 @@ function mblSubscribeOrders(){
 }
 let mblSeenOrders = new Set();
 let mblOrdersInitialized = false;
-async function mblLoadOrders(){
+async async function mblLoadOrders(){
  const box=document.getElementById('onlineOrders');if(!box||!MBL_TOKEN)return;
  try{
   const data=await mblCall({action:'orders'});
